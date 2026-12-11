@@ -47,7 +47,7 @@ func (d *Driver) OpenConnector(name string) (driver.Connector, error) {
 	}
 	opts = append(opts, d.Options...)
 	drv := new(sqlite.Driver)
-	if driver, ok := drivers["sqlite"]; ok {
+	if driver, ok := drivers["sqlite-hctree"]; ok {
 		drv = driver.(*sqlite.Driver)
 	}
 	d.once.Do(func() {
@@ -67,7 +67,7 @@ func NewConnector(name string, opts ...ha.Option) (*ha.Connector, error) {
 	}
 	opts = append(opts, nameOpts...)
 	drv := new(sqlite.Driver)
-	if driver, ok := drivers["sqlite"]; ok {
+	if driver, ok := drivers["sqlite-hctree"]; ok {
 		drv = driver.(*sqlite.Driver)
 	}
 	return ha.NewConnector(dsn, drv, func() ha.ConnHooksProvider {
