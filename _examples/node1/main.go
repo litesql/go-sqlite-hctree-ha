@@ -9,12 +9,12 @@ import (
 	"syscall"
 
 	"github.com/litesql/go-ha"
-	sqliteha "github.com/litesql/go-sqlite-ha"
+	sqliteha "github.com/litesql/go-sqlite-hctree-ha"
 )
 
 func main() {
 	slog.SetLogLoggerLevel(slog.LevelDebug)
-	c, err := sqliteha.NewConnector("file:_examples/node1/my.db?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)",
+	c, err := sqliteha.NewConnector("file:_examples/node1/my.db?hctree=1&_txlock=concurrent&_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)",
 		ha.WithName("node1"),
 		ha.WithGrpcPort(5001),
 		ha.WithGrpcToken("secret-token"),

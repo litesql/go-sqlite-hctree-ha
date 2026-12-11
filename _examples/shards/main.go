@@ -5,11 +5,11 @@ import (
 	"database/sql"
 	"fmt"
 
-	_ "github.com/litesql/go-sqlite-ha"
+	_ "github.com/litesql/go-sqlite-hctree-ha"
 )
 
 func main() {
-	db1, err := sql.Open("sqlite-ha", "file:_examples/shards/shard1.db?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)")
+	db1, err := sql.Open("sqlite-ha", "file:_examples/shards/shard1.db?hctree=1&_txlock=concurrent&_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)")
 	if err != nil {
 		panic(err)
 	}

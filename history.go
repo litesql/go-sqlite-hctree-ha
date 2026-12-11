@@ -2,8 +2,8 @@ package sqliteha
 
 import (
 	"github.com/litesql/go-ha"
-	_ "modernc.org/sqlite"
-	"modernc.org/sqlite/vtab"
+	_ "github.com/litesql/sqlite"
+	"github.com/litesql/sqlite/vtab"
 )
 
 func NewHistoryModule(connector *ha.Connector) vtab.Module {

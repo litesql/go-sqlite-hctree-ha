@@ -1,4 +1,4 @@
-# go-sqlite-ha
+# go-sqlite-hctree-ha
 Go database/sql driver based on CGO FREE [modernc.org/sqlite](modernc.org/sqlite), providing high availability for SQLite databases.
 
 ## Features
@@ -14,7 +14,7 @@ Go database/sql driver based on CGO FREE [modernc.org/sqlite](modernc.org/sqlite
 ## Installation
 
 ```bash
-go get github.com/litesql/go-sqlite-ha
+go get github.com/litesql/go-sqlite-hctree-ha
 ```
 
 ## Usage
@@ -24,11 +24,11 @@ package main
 
 import (
     "database/sql"
-    _ "github.com/litesql/go-sqlite-ha"
+    _ "github.com/litesql/go-sqlite-hctree-ha"
 )
 
 func main() {
-    db, err := sql.Open("sqlite-ha", "file:example.db?_journal=WAL&_timeout=5000&replicationURL=nats://broker:4222&name=node0")
+    db, err := sql.Open("sqlite-ha", "file:example.db?hctree=1&_txlock=concurrent&_journal=WAL&_timeout=5000&replicationURL=nats://broker:4222&name=node0")
     if err != nil {
         panic(err)
     }
@@ -45,11 +45,11 @@ package main
 
 import (
     "database/sql"
-    sqliteha "github.com/litesql/go-sqlite-ha"
+    sqliteha "github.com/litesql/go-sqlite-hctree-ha"
 )
 
 func main() {
-    c, err := sqliteha.NewConnector("file:example.db?_journal=WAL&_timeout=5000",
+    c, err := sqliteha.NewConnector("file:example.db?hctree=1&_txlock=concurrent&_journal=WAL&_timeout=5000",
 		ha.WithName("node1"),
 		ha.WithEmbeddedNatsConfig(&ha.EmbeddedNatsConfig{
 			Port: 4222,

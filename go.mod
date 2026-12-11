@@ -1,10 +1,10 @@
-module github.com/litesql/go-sqlite-ha
+module github.com/litesql/go-sqlite-hctree-ha
 
 go 1.26.0
 
 require (
 	github.com/litesql/go-ha v0.18.2
-	modernc.org/sqlite v1.63.0
+	github.com/litesql/sqlite v0.0.0-20261211152341-e8b2b9ddd537
 )
 
 require (
@@ -46,4 +46,5 @@ require (
 	modernc.org/libc v1.82.12 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.13.0 // indirect
+	modernc.org/sqlite v1.63.0 // indirect
 )

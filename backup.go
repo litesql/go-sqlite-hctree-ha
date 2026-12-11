@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/litesql/go-ha"
-	sqlite3 "modernc.org/sqlite/lib"
+	sqlite3 "github.com/litesql/sqlite/lib"
 )
 
 const defaultBackupPagesPerStep int32 = 128 // ~512 KiB batch (page_size=4096)

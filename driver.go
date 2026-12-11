@@ -9,7 +9,7 @@ import (
 	_ "unsafe"
 
 	"github.com/litesql/go-ha"
-	"modernc.org/sqlite"
+	"github.com/litesql/sqlite"
 )
 
 var ErrTimedOut = ha.ErrTimedOut

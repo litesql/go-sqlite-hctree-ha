@@ -5,8 +5,8 @@ import (
 	"fmt"
 
 	"github.com/litesql/go-ha"
-	"modernc.org/sqlite"
-	sqlite3 "modernc.org/sqlite/lib"
+	"github.com/litesql/sqlite"
+	sqlite3 "github.com/litesql/sqlite/lib"
 )
 
 type ConnHooksRegister interface {

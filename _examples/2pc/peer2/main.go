@@ -15,7 +15,7 @@ import (
 
 	"github.com/litesql/go-ha"
 	sqlv1 "github.com/litesql/go-ha/api/sql/v1"
-	sqliteha "github.com/litesql/go-sqlite-ha"
+	sqliteha "github.com/litesql/go-sqlite-hctree-ha"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
 	"google.golang.org/grpc/credentials/insecure"
@@ -24,7 +24,7 @@ import (
 // Two Phase Commit example
 func main() {
 	slog.SetLogLoggerLevel(slog.LevelDebug)
-	c, err := sqliteha.NewConnector("file:_examples/2pc/peer2/my.db?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&2pcPeers=http://localhost:6001&2pcTimeout=2s",
+	c, err := sqliteha.NewConnector("file:_examples/2pc/peer2/my.db?hctree=1&_txlock=concurrent&_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)&2pcPeers=http://localhost:6001&2pcTimeout=2s",
 		ha.WithGrpcPort(6002),
 		ha.WithName("node_two_phase_commit_2"),
 		ha.WithReplicationSubscriber(ha.NewNoopSubscriber()),
