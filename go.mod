@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/litesql/go-ha v0.18.4
-	github.com/litesql/sqlite v0.0.0-20261211175708-c8524f5eca38
+	github.com/litesql/sqlite v0.0.1
 )
 
 require (
