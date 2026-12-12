@@ -3,8 +3,8 @@ module github.com/litesql/go-sqlite-hctree-ha
 go 1.27.0
 
 require (
-	github.com/litesql/go-ha v0.18.4
-	github.com/litesql/sqlite v0.0.1
+	github.com/litesql/go-ha v0.18.5
+	github.com/litesql/sqlite v0.0.3
 )
 
 require (
@@ -44,8 +44,7 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261208174415-ec42e8b014cb // indirect
 	google.golang.org/grpc v1.86.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
-	modernc.org/libc v1.83.1 // indirect
+	modernc.org/libc v1.83.2 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
 	modernc.org/memory v1.13.2 // indirect
-	modernc.org/sqlite v1.63.0 // indirect
 )
