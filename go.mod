@@ -3,8 +3,9 @@ module github.com/litesql/go-sqlite-hctree-ha
 go 1.27.0
 
 require (
-	github.com/litesql/go-ha v0.18.5
+	github.com/litesql/go-ha v0.19.0
 	github.com/litesql/sqlite v0.0.3
+	github.com/nats-io/nats-server/v2 v2.15.3
 )
 
 require (
@@ -24,7 +25,6 @@ require (
 	github.com/minio/highwayhash v1.0.4 // indirect
 	github.com/nats-io/graft v0.0.0-20260325174230-f9e6710ae36e // indirect
 	github.com/nats-io/jwt/v2 v2.9.1 // indirect
-	github.com/nats-io/nats-server/v2 v2.15.3 // indirect
 	github.com/nats-io/nats.go v1.56.0 // indirect
 	github.com/nats-io/nkeys v0.5.1 // indirect
 	github.com/nats-io/nuid v1.0.1 // indirect

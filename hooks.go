@@ -554,16 +554,56 @@ func execDriverStmt(ctx context.Context, stmt driver.Stmt, args []driver.NamedVa
 	return stmt.Exec(vals)
 }
 
+var _ driver.Connector = &noHooksConnector{}
+
+type noHooksConnector struct {
+	dsn     string
+	drv     driver.Driver
+	adapter *hooksAdapter
+}
+
+func (n *noHooksConnector) Connect(ctx context.Context) (driver.Conn, error) {
+	conn, err := n.drv.Open(n.dsn)
+	if err != nil {
+		return nil, err
+	}
+	sqliteConn, ok := conn.(SQLiteConn)
+	if !ok {
+		return nil, fmt.Errorf("not a sqlite connection: %T", conn)
+	}
+	return &moderncConn{
+		SQLiteConn:        sqliteConn,
+		adapter:           n.adapter,
+		connector:         nil,
+		filename:          parseFilenameFromDSN(n.dsn),
+		hasExplicitTxLock: hasDSNQueryParam(n.dsn, "_txlock"),
+	}, nil
+}
+
+func (n *noHooksConnector) Driver() driver.Driver {
+	return n.drv
+}
+
 type hooksAdapter struct {
 	dsn      string
+	drv      driver.Driver
 	writeSem chan struct{}
 }
 
-func newHooksAdapter(dsn string) *hooksAdapter {
+func newHooksAdapter(dsn string, drv driver.Driver) *hooksAdapter {
 	return &hooksAdapter{
 		dsn:      dsn,
+		drv:      drv,
 		writeSem: make(chan struct{}, 1),
 	}
+}
+
+func (a *hooksAdapter) NoHooksConnector(dsn string) (driver.Connector, error) {
+	return &noHooksConnector{
+		dsn:     dsn,
+		drv:     a.drv,
+		adapter: a,
+	}, nil
 }
 
 func (a *hooksAdapter) WrapConn(c driver.Conn, connector *ha.Connector) (ha.SQLiteConn, error) {
